@@ -84,7 +84,7 @@ jobs:
           restore-keys: |
             cargo-${{ runner.os }}-${{ steps.rust.outputs.version }}-
 
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}
 
@@ -100,7 +100,7 @@ jobs:
           cache-dependency-path: apps/studio/pnpm-lock.yaml
 
       # uv for scripts/g4emu (the unit tests of the gate); its cache is keyed on uv.lock.
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
           cache-dependency-glob: scripts/g4emu/uv.lock
@@ -161,7 +161,7 @@ jobs:
         run: grep -E '^[A-Z0-9_]+=' scripts/tool-versions.env >> "$GITHUB_ENV"
 
       # uxie builds nitroarc with `make ffi` and MinGW gcc (CC=gcc) into nitroarc_ffi.dll.
-      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         id: msys2
         with:
           msystem: MINGW64
